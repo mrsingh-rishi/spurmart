@@ -12,6 +12,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
+    "db:bootstrap": "node scripts/bootstrap.mjs",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
     "build": "tsc --noEmit"
