@@ -18,6 +18,7 @@ export type {
   Conversation,
   Message,
   FAQ,
+  VisitorMemory,
   MessageSender,
   MessageStatus,
 } from '@prisma/client';

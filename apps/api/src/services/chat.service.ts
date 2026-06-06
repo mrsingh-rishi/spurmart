@@ -7,6 +7,7 @@ import {
   getRecentHistory,
 } from './message.service.js';
 import { getStoreKnowledge } from './knowledge.service.js';
+import { getVisitorMemory } from './visitor.service.js';
 import { buildSystemPrompt, buildMessages } from './prompt.service.js';
 import { getLLMProvider } from './llm.service.js';
 import type { MessageDTO } from '@spurmart/shared';
@@ -23,6 +24,7 @@ export async function handleChatSend(input: {
   sessionId?: string;
   clientMessageId: string;
   message: string;
+  visitorId?: string;
   onToken: (sessionId: string, messageId: string, delta: string) => void;
   onDone: (sessionId: string, message: MessageDTO) => void;
   onError: (sessionId: string | undefined, message: string) => void;
@@ -31,7 +33,7 @@ export async function handleChatSend(input: {
   let aiMessageId: string | undefined;
 
   try {
-    const conversation = await getOrCreateConversation(sessionId);
+    const conversation = await getOrCreateConversation(sessionId, input.visitorId);
     sessionId = conversation.id;
 
     const userMessage = await saveUserMessage(
@@ -43,14 +45,15 @@ export async function handleChatSend(input: {
     const aiMsg = await createStreamingAiMessage(conversation.id);
     aiMessageId = aiMsg.id;
 
-    const [knowledge, history] = await Promise.all([
+    const [knowledge, history, visitorMemory] = await Promise.all([
       getStoreKnowledge(),
       getRecentHistory(conversation.id, 10),
+      input.visitorId ? getVisitorMemory(input.visitorId) : Promise.resolve(null),
     ]);
 
     const historyWithoutCurrentUser = history.filter((m) => m.id !== userMessage.id);
 
-    const systemPrompt = buildSystemPrompt(knowledge);
+    const systemPrompt = buildSystemPrompt(knowledge, visitorMemory);
     const messages = buildMessages(systemPrompt, historyWithoutCurrentUser, input.message);
 
     const provider = getLLMProvider();
@@ -78,18 +81,20 @@ export async function handleChatSend(input: {
 export async function handleRestChatSend(input: {
   sessionId?: string;
   message: string;
+  visitorId?: string;
 }): Promise<{ reply: string; sessionId: string }> {
-  const conversation = await getOrCreateConversation(input.sessionId);
+  const conversation = await getOrCreateConversation(input.sessionId, input.visitorId);
   const sessionId = conversation.id;
 
   await saveUserMessage(conversation.id, input.message);
 
-  const [knowledge, history] = await Promise.all([
+  const [knowledge, history, visitorMemory] = await Promise.all([
     getStoreKnowledge(),
     getRecentHistory(conversation.id, 10),
+    input.visitorId ? getVisitorMemory(input.visitorId) : Promise.resolve(null),
   ]);
 
-  const systemPrompt = buildSystemPrompt(knowledge);
+  const systemPrompt = buildSystemPrompt(knowledge, visitorMemory);
   const messages = buildMessages(systemPrompt, history, input.message);
   const provider = getLLMProvider();
 

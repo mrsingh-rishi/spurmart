@@ -37,12 +37,13 @@ export function registerChatSocket(io: TypedServer) {
         return;
       }
 
-      const { sessionId, clientMessageId, message } = parsed.data;
+      const { sessionId, clientMessageId, message, visitorId } = parsed.data;
 
       const result = await handleChatSend({
         sessionId,
         clientMessageId,
         message,
+        visitorId,
         onToken: (sid, messageId, delta) => {
           socket.emit('chat:token', { sessionId: sid, messageId, delta });
         },
@@ -73,7 +74,7 @@ export function registerChatSocket(io: TypedServer) {
       }
 
       try {
-        await resetConversation(parsed.data.sessionId);
+        await resetConversation(parsed.data.sessionId, parsed.data.visitorId);
         socket.emit('chat:reset:done', { sessionId: parsed.data.sessionId });
       } catch {
         socket.emit('chat:error', {

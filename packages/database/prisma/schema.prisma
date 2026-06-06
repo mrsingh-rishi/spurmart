@@ -23,9 +23,19 @@ model Conversation {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   metadata  Json?
+  visitorId String?
   messages  Message[]
 
   @@index([updatedAt])
+  @@index([visitorId])
+}
+
+model VisitorMemory {
+  id        String   @id @default(uuid())
+  visitorId String   @unique
+  summary   String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
 }
 
 model Message {

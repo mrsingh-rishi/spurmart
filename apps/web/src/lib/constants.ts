@@ -11,3 +11,4 @@ export const SUGGESTIONS = [
 ];
 
 export const SESSION_STORAGE_KEY = 'spurmart.chat.v1.session';
+export const VISITOR_ID_KEY = 'spurmart.visitor.v1.id';

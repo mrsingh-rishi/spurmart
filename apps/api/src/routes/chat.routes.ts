@@ -10,7 +10,11 @@ export async function chatRoutes(app: FastifyInstance) {
   // POST /chat/message — REST endpoint (assignment compliance + non-realtime fallback)
   app.post('/chat/message', async (request, reply) => {
     const body = validate(RestSendSchema, request.body);
-    const result = await handleRestChatSend(body);
+    const result = await handleRestChatSend({
+      message: body.message,
+      sessionId: body.sessionId,
+      visitorId: body.visitorId,
+    });
     return reply.send(result);
   });
 
@@ -31,12 +35,13 @@ export async function chatRoutes(app: FastifyInstance) {
   });
 
   // DELETE /chat/:sessionId — reset/delete a conversation
-  app.delete<{ Params: { sessionId: string } }>(
+  app.delete<{ Params: { sessionId: string }; Body: { visitorId?: string } }>(
     '/chat/:sessionId',
     async (request, reply) => {
       const { sessionId } = validate(SessionIdParamSchema, request.params);
+      const visitorId = (request.body as { visitorId?: string } | null)?.visitorId;
       try {
-        await resetConversation(sessionId);
+        await resetConversation(sessionId, visitorId);
         return reply.status(204).send();
       } catch (err) {
         if (err instanceof AppError && err.statusCode === 404) {

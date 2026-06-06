@@ -32,10 +32,12 @@ export interface ChatSendPayload {
   sessionId?: string;
   clientMessageId: string;
   message: string;
+  visitorId?: string;
 }
 
 export interface ChatResetPayload {
   sessionId: string;
+  visitorId?: string;
 }
 
 export interface ChatAckPayload {
@@ -82,11 +84,13 @@ export const SendMessageSchema = z.object({
   message: z.string().trim().min(1, 'Message cannot be empty').max(2000, 'Message too long'),
   sessionId: z.string().uuid('Invalid session ID').optional(),
   clientMessageId: z.string().uuid('Invalid client message ID'),
+  visitorId: z.string().optional(),
 });
 
 export const RestSendSchema = z.object({
   message: z.string().trim().min(1, 'Message cannot be empty').max(2000, 'Message too long'),
   sessionId: z.string().uuid('Invalid session ID').optional(),
+  visitorId: z.string().optional(),
 });
 
 export const SessionIdParamSchema = z.object({
@@ -95,6 +99,7 @@ export const SessionIdParamSchema = z.object({
 
 export const ResetSchema = z.object({
   sessionId: z.string().uuid('Invalid session ID'),
+  visitorId: z.string().optional(),
 });
 
 export type SendMessageInput = z.infer<typeof SendMessageSchema>;
