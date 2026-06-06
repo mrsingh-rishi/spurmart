@@ -1,0 +1,96 @@
+/* Chat demo page styles — SpurNow theme */
+
+.chat-demo {
+  min-height: calc(100vh - 58px);
+  background: var(--bg);
+  padding: 36px 28px 48px;
+}
+.chat-demo-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  height: calc(100vh - 58px - 84px);
+  min-height: 620px;
+}
+
+.chat-demo-aside {
+  display: flex; flex-direction: column; gap: 32px;
+  padding: 4px 8px 0 0;
+}
+.aside-block { display: flex; flex-direction: column; gap: 10px; }
+.aside-eyebrow {
+  font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent);
+}
+.aside-title {
+  font-size: 30px; line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+  text-wrap: balance;
+}
+.aside-sub {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin: 4px 0 0;
+}
+.aside-section-title {
+  font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+}
+.aside-chips { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.aside-chip {
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--r-chip);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--text-soft);
+  transition: all 0.15s;
+}
+.aside-chip:hover {
+  border-color: rgba(249, 156, 0, 0.45);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.aside-topics {
+  list-style: none; padding: 0; margin: 4px 0 0;
+  display: flex; flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+.aside-topics li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+}
+.topic-key { color: var(--text); font-weight: 600; }
+.topic-val { color: var(--muted); text-align: right; font-size: 12.5px; }
+
+.aside-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.aside-foot .btn { align-self: flex-start; }
+.aside-foot-meta { font-size: 11.5px; color: var(--muted); }
+
+.chat-demo-main { min-height: 0; }
+
+@media (max-width: 900px) {
+  .chat-demo-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .chat-demo-aside { padding: 0; }
+  .chat-demo-main { height: 70vh; min-height: 540px; }
+}

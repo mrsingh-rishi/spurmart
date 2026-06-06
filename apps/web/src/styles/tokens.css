@@ -1,0 +1,154 @@
+/* SpurMart AI Support — design tokens (SpurNow white + blue theme) */
+:root {
+  /* Clean white backgrounds */
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-2: #F5F7FA;
+  --text: #111827;
+  --text-soft: #374151;
+  --muted: #6B7280;
+  --subtle: #E5E7EB;
+  --hairline: #E5E7EB;
+
+  /* Accent — SpurNow blue (#2563EB from their CSS) */
+  --accent: #2563EB;
+  --accent-ink: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-onsurface: #FFFFFF;
+
+  /* Status */
+  --success: #16A34A;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --warn: #D97706;
+
+  /* Type — system stack for build reliability */
+  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radius */
+  --r-widget: 16px;
+  --r-bubble: 14px;
+  --r-control: 8px;
+  --r-chip: 999px;
+
+  /* Spacing */
+  --pad-x: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--hairline);
+  --shadow-pop: 0 10px 40px -8px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--hairline);
+  --shadow-widget: 0 20px 60px -12px rgba(0, 0, 0, 0.20), 0 6px 20px -6px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--hairline);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body { min-height: 100vh; }
+
+.serif { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.02em; }
+.mono { font-family: var(--font-mono); }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+.app { min-height: 100vh; background: var(--bg); color: var(--text); }
+
+/* Top nav */
+.topnav {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topnav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 14px 28px;
+  display: flex; align-items: center; gap: 32px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; letter-spacing: -0.02em;
+  color: var(--text);
+}
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; line-height: 1;
+}
+.brand-name { font-size: 15px; }
+.brand-sub { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+
+.tabnav {
+  display: flex; gap: 2px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 3px;
+  border: 1px solid var(--hairline);
+}
+.tabnav button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted);
+  transition: color 0.15s, background 0.15s;
+}
+.tabnav button:hover { color: var(--text); }
+.tabnav button[data-active="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 1px var(--hairline);
+}
+
+.topnav-spacer { flex: 1; }
+.nav-links { display: flex; gap: 22px; font-size: 13.5px; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--r-control);
+  font-size: 13.5px; font-weight: 600;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-ink); }
+.btn-ghost {
+  color: var(--text-soft);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+.btn-ghost:hover { background: var(--surface-2); border-color: var(--subtle); }
+.btn-tiny { padding: 5px 11px; font-size: 12.5px; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+.eyebrow .dot {
+  width: 6px; height: 6px; border-radius: 999px; background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.rule { height: 1px; background: var(--hairline); width: 100%; }

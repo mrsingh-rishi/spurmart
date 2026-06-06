@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MessageSender {
+  user
+  ai
+}
+
+enum MessageStatus {
+  streaming
+  complete
+  failed
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  metadata  Json?
+  messages  Message[]
+
+  @@index([updatedAt])
+}
+
+model Message {
+  id               String        @id @default(uuid())
+  conversationId   String
+  conversation     Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender           MessageSender
+  text             String
+  status           MessageStatus @default(complete)
+  clientMessageId  String?       @unique
+  createdAt        DateTime      @default(now())
+  metadata         Json?
+
+  @@index([conversationId])
+  @@index([clientMessageId])
+}
+
+model FAQ {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  createdAt DateTime @default(now())
+}
